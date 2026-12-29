@@ -2,13 +2,18 @@ require('dotenv').config();
 const TelegramBot = require('node-telegram-bot-api');
 const axios = require('axios');
 
-const TELEGRAM_TOKEN = '8959432093:AAH-5RXawqhC4AGXavYUtXgMRkZTmENrrq8';
+const TELEGRAM_TOKEN = process.env.TELEGRAM_TOKEN;
 const GROQ_API_KEY = process.env.GROQ_API_KEY;
 const OWNER_CHAT_ID = process.env.OWNER_CHAT_ID;
 const PORT = process.env.PORT || 10000;
 const RENDER_URL = process.env.RENDER_EXTERNAL_URL || 'https://telegram-assistant-bot-egtj.onrender.com';
 
-console.log('🔑 Groq Key:', GROQ_API_KEY ? GROQ_API_KEY.substring(0, 15) + '...' : 'YOQ!');
+const missing = ['TELEGRAM_TOKEN', 'GROQ_API_KEY'].filter((key) => !process.env[key]);
+if (missing.length) {
+  console.error(`❌ .env faylida yetishmayapti: ${missing.join(', ')}. Namuna: .env.example`);
+  process.exit(1);
+}
+
 console.log('👤 Owner ID:', OWNER_CHAT_ID);
 
 const bot = new TelegramBot(TELEGRAM_TOKEN, { webHook: { port: PORT } });
