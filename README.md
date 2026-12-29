@@ -13,5 +13,7 @@ node bot.js
 
 ## Environment Variables
 
-- `ANTHROPIC_API_KEY` - Anthropic API key
-- `OWNER_CHAT_ID` - Sardorbekning Telegram chat ID
+- `TELEGRAM_TOKEN` - @BotFather bergan bot tokeni
+- `GROQ_API_KEY` - Groq API kaliti
+- `OWNER_CHAT_ID` - Sardorbekning Telegram chat ID (ixtiyoriy)
+- `RENDER_EXTERNAL_URL` - bot turgan manzil, webhook uchun (Render buni o'zi beradi)
